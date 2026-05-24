@@ -1,0 +1,43 @@
+{
+  "name": "darktime",
+  "version": "1.0.0",
+  "description": "DarkTime – minimal dark clock",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "node create-icon.js && electron-builder"
+  },
+  "build": {
+    "appId": "com.darktime.clock",
+    "productName": "DarkTime",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "build/icon.ico",
+      "!node_modules/**/*"
+    ]
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.0.0",
+    "@napi-rs/canvas": "^1.0.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "jimp": "^1.6.0",
+    "png-to-ico": "^2.1.8"
+  }
+}
